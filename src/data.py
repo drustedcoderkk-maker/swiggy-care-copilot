@@ -87,6 +87,12 @@ if __name__ == "__main__":
         f.write("- restaurant_rating: filled with the median because : The median is a robust measure of central tendency that is less affected by extreme values than the mean.\n")
         f.write("- customer_age: filled with the median because : The median is a robust measure of central tendency that is less affected by extreme values than the mean.\n")
         f.write("- High-value orders: flagged, not deleted, because : These orders are important for business analysis and should not be removed from the dataset.\n")
+        f.write("\n## Feature choices\n\n")
+        f.write("- Distance band edges (km): 0, 2, 5, 10, 15; each band includes its lower edge.\n")
+        f.write("- Membership is mapped Basic=0, Silver=1, Gold=2. Alphabetical codes would give Gold=1 and Silver=2, ranking Silver above Gold. The explicit mapping keeps the real order.\n")
+        f.write("- Features are not scaled here; the scaler is fitted in Part B on training data only, so that test rows do not influence it and the test score stays honest.\n")
+        f.write("- Known simplification: cleaning and segmentation statistics use all rows.\n")
+
 
     clean = clean_orders(read_orders("data/raw/orders.csv"))
     assert len(clean) == 4000
@@ -95,3 +101,6 @@ if __name__ == "__main__":
     os.makedirs("data/processed", exist_ok=True)
     clean.to_csv("data/processed/orders_clean.csv", index=False)
     print("High-value orders:", clean["is_high_value_order"].sum())
+
+
+        

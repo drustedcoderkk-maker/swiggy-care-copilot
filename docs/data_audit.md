@@ -76,3 +76,10 @@ Duplicated rows: 80
 - restaurant_rating: filled with the median because : The median is a robust measure of central tendency that is less affected by extreme values than the mean.
 - customer_age: filled with the median because : The median is a robust measure of central tendency that is less affected by extreme values than the mean.
 - High-value orders: flagged, not deleted, because : These orders are important for business analysis and should not be removed from the dataset.
+
+## Feature choices
+
+- Distance band edges (km): 0, 2, 5, 10, 15; each band includes its lower edge.
+- Membership is mapped Basic=0, Silver=1, Gold=2. Alphabetical codes would give Gold=1 and Silver=2, ranking Silver above Gold. The explicit mapping keeps the real order.
+- Features are not scaled here; the scaler is fitted in Part B on training data only, so that test rows do not influence it and the test score stays honest.
+- Known simplification: cleaning and segmentation statistics use all rows.
