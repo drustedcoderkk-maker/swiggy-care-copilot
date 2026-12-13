@@ -6,6 +6,12 @@ from xgboost import XGBClassifier
 
 from train import load_data, split
 
+
+import joblib
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
+from sklearn.linear_model import LogisticRegression
+
 X, y = load_data()
 X_train, X_test, y_train, y_test = split(X, y)
 X_train, X_test = X_train.astype(float), X_test.astype(float)
@@ -53,3 +59,13 @@ for t in [0.2, 0.3, 0.4, 0.5]:
 cost_table = pd.DataFrame(rows)
 print(cost_table.round(3).to_markdown(index=False))
 print("Cheapest threshold:", cost_table.loc[cost_table.cost_INR.idxmin(), "threshold"])
+
+
+
+baseline = make_pipeline(StandardScaler(), LogisticRegression(max_iter=1000, random_state=42))
+baseline.fit(X_train, y_train)
+joblib.dump(baseline, "models/model_v1.pkl")
+joblib.dump(champ, "models/model_v2.pkl")
+joblib.dump(list(X_train.columns), "models/feature_columns.pkl")
+print("v1 AUC", roc_auc_score(y_test, baseline.predict_proba(X_test)[:, 1]),
+      "v2 AUC", roc_auc_score(y_test, proba))
