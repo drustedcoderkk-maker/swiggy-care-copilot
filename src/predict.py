@@ -34,3 +34,16 @@ def predict_one(order_dict, version="v2"):
     df["is_high_value_order"] = df["order_value_inr"] > HIGH_VALUE_FENCE
     p = load_model(version).predict_proba(_prepare(df))[:, 1][0]
     return float(p)
+
+def predict_batch(input_csv, output_csv, version="v2"):
+    df = pd.read_csv(input_csv)
+    df["order_date"] = pd.to_datetime(df["order_date"])
+    df["is_high_value_order"] = df["order_value_inr"] > HIGH_VALUE_FENCE
+    proba = load_model(version).predict_proba(_prepare(df))[:, 1]
+    out = pd.DataFrame({
+        "order_id": df["order_id"],
+        "risk_probability": proba,
+        "risk_flag": proba >= RISK_THRESHOLD,     
+    })
+    out.to_csv(output_csv, index=False)
+    return out
