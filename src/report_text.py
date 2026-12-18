@@ -9,7 +9,7 @@ from text import clean_text, preprocess
 t = pd.read_csv("data/raw/tickets.csv")
 sample = t.sample(5, random_state=42)
 
-with open("docs/text_report.md", "w", encoding="utf-8") as f:
+with open("docs/text_part1.md", "w", encoding="utf-8") as f:
     f.write("# Part C: Ticket text report\n\n## Five tickets before and after cleaning\n\n")
     f.write("| original | after preprocess |\n|:--|:--|\n")
     for text in sample.ticket_text:

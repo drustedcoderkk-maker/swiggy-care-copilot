@@ -1,6 +1,9 @@
 import re
 
+from nltk.stem import PorterStemmer
 from sklearn.feature_extraction.text import ENGLISH_STOP_WORDS
+
+_stemmer = PorterStemmer()
 
 
 def clean_text(s):
@@ -14,27 +17,15 @@ def clean_text(s):
     return s.split()  
 
 
-def preprocess(s):
-    """clean_text, then remove stop words, then stem or lemmatize."""
-    words = [w for w in clean_text(s) if w not in ENGLISH_STOP_WORDS]
-    return words  
-
-
-from nltk.stem import PorterStemmer
-
-_stemmer = PorterStemmer()
+_cache = {}
+LABELS = ["app_or_account", "food_quality", "late_delivery",
+          "payment_failure", "refund_status", "wrong_or_missing_item"]
 
 
 def preprocess(s):
     """clean_text, then remove stop words, then Porter-stem."""
     words = [w for w in clean_text(s) if w not in ENGLISH_STOP_WORDS]
     return [_stemmer.stem(w) for w in words]
-
-
-
-_cache = {}
-LABELS = ["app_or_account", "food_quality", "late_delivery",
-          "payment_failure", "refund_status", "wrong_or_missing_item"]
 
 
 def classify_ticket(text):
