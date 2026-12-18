@@ -9,3 +9,4 @@ tabulate==0.10.0
 torch==2.15.0
 uvicorn==0.56.0
 xgboost==3.4.1
+nltk==3.10.4
